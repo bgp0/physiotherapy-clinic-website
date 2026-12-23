@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MoveWell Physiotherapy — a fictional physiotherapy clinic website in Cairo with treatment catalogue, therapist directory, appointment booking and session package estimator. Demo project built with HTML, CSS and vanilla JavaScript.">
+<title>MoveWell Physiotherapy — Cairo | Treatments, Therapists & Booking</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230e7c6b'/%3E%3Cpath d='M14 40c8-14 14-20 18-20s10 6 18 20' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='18' r='5' fill='%23ffd166'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="MoveWell Physiotherapy — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0e7c6b"/><path d="M14 42c8-15 14-21 18-21s10 6 18 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="17" r="5" fill="#ffd166"/></svg>
+      </span>
+      <span class="brand-text"><strong>MoveWell</strong><small>Physiotherapy · Cairo</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#conditions">Conditions</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#therapists">Therapists</a>
+      <a href="#estimator">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a href="#booking" class="nav-cta">Book a session</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Physiotherapy &amp; rehabilitation · Nasr City, Cairo</p>
+        <h1>Move better.<br>Feel stronger.<br><span class="accent">Live without pain.</span></h1>
+        <p class="hero-lead">Evidence-based physiotherapy for back and neck pain, sports injuries, post-surgery rehabilitation and long-term mobility — with a clear treatment plan from your very first session.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Book an appointment</a>
+          <a class="btn btn-ghost" href="#treatments">Browse treatments</a>
+        </div>
+        <ul class="hero-points">
+          <li>Same-week appointments</li>
+          <li>One-to-one sessions, never rushed</li>
+          <li>Home exercise plan included</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 460" class="hero-svg" role="img" aria-label="">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0e7c6b"/><stop offset="1" stop-color="#0a4f5c"/>
+            </linearGradient>
+            <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff9f6e"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="500" height="440" rx="36" fill="url(#hg)"/>
+          <circle cx="420" cy="90" r="90" fill="#ffffff" opacity="0.08"/>
+          <circle cx="80" cy="390" r="110" fill="#ffffff" opacity="0.07"/>
+          <path d="M40 360 C140 300 180 380 260 320 S400 240 480 290" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <!-- stylised moving figure -->
+          <circle cx="300" cy="110" r="26" fill="#ffd166"/>
+          <path d="M292 140 C280 190 268 225 240 262" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+          <path d="M286 168 C330 150 366 128 392 96" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+          <path d="M284 176 C248 196 216 204 184 198" fill="none" stroke="#bfe8dd" stroke-width="16" stroke-linecap="round"/>
+          <path d="M240 262 C214 300 196 332 196 372" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+          <path d="M240 262 C282 286 316 300 358 302" fill="none" stroke="#bfe8dd" stroke-width="18" stroke-linecap="round"/>
+          <path d="M358 302 C386 304 404 318 414 342" fill="none" stroke="#bfe8dd" stroke-width="15" stroke-linecap="round"/>
+          <!-- movement arcs -->
+          <path d="M120 150 A150 150 0 0 1 250 60" fill="none" stroke="url(#hg2)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M96 210 A190 190 0 0 1 160 92" fill="none" stroke="#7fd1c0" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+          <!-- floating cards -->
+          <g>
+            <rect x="42" y="52" width="168" height="64" rx="16" fill="#ffffff"/>
+            <circle cx="74" cy="84" r="16" fill="#e6f4f1"/>
+            <path d="M66 84 l6 6 l12 -12" fill="none" stroke="#0e7c6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="100" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#123332">Personal plan</text>
+            <text x="100" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5b7370">built around you</text>
+          </g>
+          <g>
+            <rect x="330" y="368" width="150" height="58" rx="16" fill="#ffffff"/>
+            <text x="352" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0e7c6b">★ 4.9</text>
+            <text x="352" y="413" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5b7370">patient rating</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="container">
+      <dl class="stats" aria-label="Clinic statistics">
+        <div class="stat"><dt><span class="stat-num" data-count="12">12</span>+</dt><dd>Years of practice</dd></div>
+        <div class="stat"><dt><span class="stat-num" data-count="8500">8,500</span>+</dt><dd>Sessions delivered</dd></div>
+        <div class="stat"><dt><span class="stat-num" data-count="8">8</span></dt><dd>Specialist therapists</dd></div>
+        <div class="stat"><dt>4.9<span class="stat-star" aria-hidden="true">★</span></dt><dd>Average patient rating</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= CONDITIONS ================= -->
+  <section class="section" id="conditions" aria-labelledby="conditionsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Conditions we treat</p>
+        <h2 id="conditionsTitle">Whatever is holding you back, we start there</h2>
+        <p class="section-lead">Every plan begins with a full assessment, so treatment targets the cause — not just the symptom. Select a condition to see the treatments most often used for it.</p>
+      </div>
+      <div class="conditions-grid" id="conditionsGrid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ================= TREATMENTS ================= -->
+  <section class="section section-alt" id="treatments" aria-labelledby="treatmentsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Treatments &amp; services</p>
+        <h2 id="treatmentsTitle">Treatment catalogue</h2>
+        <p class="section-lead">Transparent session prices in Egyptian pounds. Search, filter by category, or sort by price — then book in one click.</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search-box">
+          <span class="sr-only">Search treatments</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="treatmentSearch" placeholder="Search treatments… e.g. dry needling" autocomplete="off">
+        </label>
+        <label class="sort-box">
+          <span>Sort</span>
+          <select id="treatmentSort" aria-label="Sort treatments">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="duration">Duration: shortest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="treatmentChips" role="group" aria-label="Filter treatments by category"></div>
+      <p class="result-count" id="treatmentCount" aria-live="polite"></p>
+      <div class="treatments-grid" id="treatmentsGrid"></div>
+      <p class="empty-state" id="treatmentsEmpty" hidden>No treatments match your search. Try a different keyword or category.</p>
+    </div>
+  </section>
+
+  <!-- ================= THERAPISTS ================= -->
+  <section class="section" id="therapists" aria-labelledby="therapistsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Meet the team</p>
+        <h2 id="therapistsTitle">Our therapists</h2>
+        <p class="section-lead">Licensed physiotherapists with specialist training across sports, orthopaedic, neurological and paediatric rehabilitation.</p>
+      </div>
+      <div class="chips" id="therapistChips" role="group" aria-label="Filter therapists by specialty"></div>
+      <p class="result-count" id="therapistCount" aria-live="polite"></p>
+      <div class="therapists-grid" id="therapistsGrid"></div>
+      <p class="empty-state" id="therapistsEmpty" hidden>No therapists in this specialty yet — try “All specialties”.</p>
+    </div>
+  </section>
+
+  <!-- ================= ESTIMATOR ================= -->
+  <section class="section section-alt" id="estimator" aria-labelledby="estimatorTitle">
+    <div class="container estimator-grid">
+      <div>
+        <p class="eyebrow">Session packages</p>
+        <h2 id="estimatorTitle">Estimate your package price</h2>
+        <p class="section-lead">Most recovery plans run over several sessions. Packages save you money automatically: <strong>10% off 5–9 sessions, 15% off 10–14, and 20% off 15 or more</strong>. Unused sessions never expire.</p>
+        <ul class="tier-list" aria-label="Package discount tiers">
+          <li><span>1–4 sessions</span><strong>Standard price</strong></li>
+          <li><span>5–9 sessions</span><strong>10% off</strong></li>
+          <li><span>10–14 sessions</span><strong>15% off</strong></li>
+          <li><span>15–20 sessions</span><strong>20% off</strong></li>
+        </ul>
+      </div>
+      <form class="estimator-card" id="estimatorForm" aria-label="Session package price estimator">
+        <label for="estTreatment">Treatment</label>
+        <select id="estTreatment"></select>
+        <label for="estSessions">Number of sessions: <output id="estSessionsOut" for="estSessions">6</output></label>
+        <input type="range" id="estSessions" min="1" max="20" step="1" value="6" aria-describedby="estHint">
+        <p class="hint" id="estHint">Drag to change the package size. The estimate updates instantly.</p>
+        <dl class="estimate-rows">
+          <div><dt>Price per session</dt><dd id="estPerSession">—</dd></div>
+          <div><dt>Subtotal</dt><dd id="estSubtotal">—</dd></div>
+          <div class="discount-row"><dt id="estDiscountLabel">Package discount</dt><dd id="estDiscount">—</dd></div>
+          <div class="total-row"><dt>Total</dt><dd id="estTotal">—</dd></div>
+          <div><dt>Effective per session</dt><dd id="estEffective">—</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary btn-block" id="estBookBtn">Book this treatment</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING ================= -->
+  <section class="section" id="booking" aria-labelledby="bookingTitle">
+    <div class="container booking-grid">
+      <div class="booking-intro">
+        <p class="eyebrow">Appointments</p>
+        <h2 id="bookingTitle">Book your session</h2>
+        <p class="section-lead">Pick a treatment and therapist, choose a day and time, and we will confirm instantly with a booking reference. Your bookings are saved on this device, so you can review or cancel them below.</p>
+        <div class="hours-card">
+          <h3>Opening hours</h3>
+          <ul class="hours-list">
+            <li><span>Saturday – Thursday</span><strong>9:00 AM – 9:00 PM</strong></li>
+            <li><span>Friday</span><strong>2:00 PM – 9:00 PM</strong></li>
+          </ul>
+          <p class="hint">Last session starts one hour before closing. Please arrive 10 minutes early for your first visit.</p>
+        </div>
+        <div class="my-bookings">
+          <h3>My bookings</h3>
+          <div id="myBookings" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <form class="booking-card" id="bookingForm" novalidate aria-label="Appointment booking form">
+        <div class="field">
+          <label for="bkTreatment">Treatment <span aria-hidden="true">*</span></label>
+          <select id="bkTreatment" required></select>
+          <p class="field-error" id="errTreatment" hidden>Please choose a treatment.</p>
+        </div>
+        <div class="field">
+          <label for="bkTherapist">Therapist</label>
+          <select id="bkTherapist"></select>
+          <p class="hint" id="therapistHint">Only therapists qualified for the selected treatment are listed.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bkDate">Date <span aria-hidden="true">*</span></label>
+            <input type="date" id="bkDate" required>
+            <p class="field-error" id="errDate" hidden>Please choose a date from today onwards.</p>
+          </div>
+          <div class="field">
+            <label for="bkName">Full name <span aria-hidden="true">*</span></label>
+            <input type="text" id="bkName" placeholder="e.g. Ahmed Samy" autocomplete="name" required>
+            <p class="field-error" id="errName" hidden>Please enter your full name.</p>
+          </div>
+        </div>
+        <fieldset class="field slots-field">
+          <legend>Available time <span aria-hidden="true">*</span></legend>
+          <div class="slots" id="slots" role="radiogroup" aria-label="Available appointment times"></div>
+          <p class="hint" id="slotsHint">Choose a date to see available times. Greyed-out times are already booked.</p>
+          <p class="field-error" id="errSlot" hidden>Please pick an available time slot.</p>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="bkPhone">Mobile number <span aria-hidden="true">*</span></label>
+            <input type="tel" id="bkPhone" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required>
+            <p class="field-error" id="errPhone" hidden>Enter a valid Egyptian mobile number (11 digits, starting 01).</p>
+          </div>
+          <div class="field">
+            <label for="bkNotes">Notes <span class="optional">(optional)</span></label>
+            <input type="text" id="bkNotes" placeholder="Injury, surgery date, referral…">
+          </div>
+        </div>
+        <div class="booking-summary" id="bookingSummary" aria-live="polite"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-large">Confirm booking</button>
+        <p class="hint centre">Free cancellation up to 4 hours before your session.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-alt" id="faq" aria-labelledby="faqTitle">
+    <div class="container faq-wrap">
+      <div class="section-head centre">
+        <p class="eyebrow">Good to know</p>
+        <h2 id="faqTitle">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= CTA / CONTACT ================= -->
+  <section class="section cta" aria-labelledby="ctaTitle">
+    <div class="container cta-grid">
+      <div>
+        <h2 id="ctaTitle">Not sure where to start?</h2>
+        <p>Book an initial assessment and we will examine the problem, explain what we find in plain language, and agree a realistic plan together — no obligation to continue.</p>
+        <a class="btn btn-light" href="#booking" data-book-treatment="initial-assessment">Book an initial assessment</a>
+      </div>
+      <address class="contact-card">
+        <h3>Visit us</h3>
+        <p>MoveWell Physiotherapy<br>24 Mostafa El-Nahas Street<br>Nasr City, Cairo</p>
+        <p><a href="tel:+201000000000">+20 100 000 0000</a><br>
+        <a href="mailto:hello@movewell.example">hello@movewell.example</a></p>
+        <p class="hint">Sat–Thu 9 AM–9 PM · Fri 2–9 PM</p>
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">MoveWell Physiotherapy</p>
+      <p class="footer-text">Helping Cairo move better since 2014 — one honest, personalised treatment plan at a time.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <h3>Explore</h3>
+      <a href="#conditions">Conditions</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#therapists">Therapists</a>
+      <a href="#booking">Book a session</a>
+    </nav>
+    <div>
+      <h3>Demo disclaimer</h3>
+      <p class="footer-text">MoveWell Physiotherapy is a fictional clinic created as a web-development demo. All names, prices and statistics are invented, bookings are stored only in your browser, and nothing on this site is medical advice. Always consult a qualified healthcare professional about your own condition.</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> MoveWell Physiotherapy (fictional demo). Built with HTML, CSS and vanilla JavaScript.</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Confirmation modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+    <button class="modal-close" id="modalClose" aria-label="Close confirmation dialog">×</button>
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e6f4f1"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0e7c6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 id="modalTitle">Booking confirmed</h2>
+    <div id="modalBody"></div>
+    <button class="btn btn-primary btn-block" id="modalOk">Done</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
